@@ -1,0 +1,119 @@
+{
+ "nodules": 948,
+ "patients": 414,
+ "primary": {
+  "n": 414,
+  "cancers": 149,
+  "coef_per_sd": [
+   0.134
+  ],
+  "lrt": 0.66,
+  "p": 0.4165909250975761,
+  "auc_base": 0.9175,
+  "auc_full": 0.9171,
+  "gain": -0.0004,
+  "ci": [
+   -0.0036,
+   0.0027
+  ]
+ },
+ "surface": {
+  "n": 414,
+  "cancers": 149,
+  "coef_per_sd": [
+   -0.067
+  ],
+  "lrt": 0.126,
+  "p": 0.7223925731520467,
+  "auc_base": 0.9175,
+  "auc_full": 0.9164,
+  "gain": -0.0011,
+  "ci": [
+   -0.0025,
+   -0.0
+  ]
+ },
+ "adjusted": {
+  "n": 414,
+  "cancers": 149,
+  "coef_per_sd": [
+   -0.108
+  ],
+  "lrt": 0.301,
+  "p": 0.583044033292368,
+  "auc_base": 0.9288,
+  "auc_full": 0.9276,
+  "gain": -0.0012,
+  "ci": [
+   -0.0026,
+   0.0001
+  ]
+ },
+ "size_6_20": {
+  "n": 266,
+  "cancers": 107,
+  "coef_per_sd": [
+   0.087
+  ],
+  "lrt": 0.226,
+  "p": 0.6348212869408036,
+  "auc_base": 0.872,
+  "auc_full": 0.8694,
+  "gain": -0.0026,
+  "ci": [
+   -0.0065,
+   0.0009
+  ]
+ },
+ "G1_shape": {
+  "n": 414,
+  "cancers": 149,
+  "coef_per_sd": [
+   0.625,
+   -0.562
+  ],
+  "lrt": 5.787,
+  "p": 0.05538004857234345,
+  "auc_base": 0.9175,
+  "auc_full": 0.9208,
+  "gain": 0.0033,
+  "ci": [
+   -0.0028,
+   0.0097
+  ]
+ },
+ "GO": false,
+ "G2_repeatability": {
+  "raw": {
+   "nodules": 529,
+   "rho": 0.393,
+   "ci": [
+    0.324,
+    0.454
+   ]
+  },
+  "size_removed": {
+   "nodules": 529,
+   "rho": 0.386,
+   "ci": [
+    0.318,
+    0.447
+   ]
+  }
+ },
+ "G1_coupling": {
+  "readings": 3373,
+  "r": 0.023,
+  "ci": [
+   -0.03,
+   0.075
+  ]
+ },
+ "rho_D_diam": -0.098,
+ "missing_attr": {
+  "tl_texture": 0,
+  "tl_margin": 0,
+  "tl_spiculation": 0,
+  "tl_malignancy_suspicion": 0
+ }
+}

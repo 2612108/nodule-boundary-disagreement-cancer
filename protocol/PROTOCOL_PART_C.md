@@ -1,0 +1,12 @@
+# Part C protocol: do Parts A and B hold with nodule-level cancer labels? (written 2026-12-14, before nodule labels were joined to any disagreement value or image feature)
+Already seen: results of Parts A and B with patient-level labels (both null); counts of nodule labels in a reference table (reference nodules: 121 cancer, 1,018 non-cancer, 473 unknown). Not seen: any link between nodule labels and D or CT features.
+
+**Label.** nlst501_refs.csv: 1 = lesion matched to a separately annotated tumour (NLST tumour boxes or NLSTseg); 0 = any lesion of a patient without cancer; -1 = other lesions of cancer patients. Unknown (-1) is EXCLUDED, never treated as benign.
+**Linking.** Cluster centroid = mean of its readers' mask centroids. Cluster and table lesion are linked one-to-one within a scan, by increasing distance, if the distance is at most max(3 mm, equivalent radius of the cluster). Unlinked clusters are excluded and counted. The linking code does not read the label.
+**Units.** C1 (primary): every linked nodule with >= 3 readers and label 0 or 1; several per patient allowed. C2: one per patient; in patients without cancer the Part A rule (most readers, then largest volume), in cancer patients the same rule applied to nodules with label 1.
+**Part A repeat.** Base (size spline, number of readers, slice thickness) vs base + D. C1: coefficient of D with patient-clustered sandwich variance, two-sided Wald test; AUC change by 10 x 5-fold CV with patients kept within one fold, 2,000 patient bootstraps. C2: the same code (clusters of one). Also ASD, and D within 6-20 mm.
+Conclusion "kept" if NOT (p < 0.05 AND gain >= 0.01 AND lower bound > 0), the original rule.
+**Part B repeat.** The same 12 features, regions, ridge model and penalty grid as Part B, with patients kept within one fold in outer and inner CV, patient bootstrap. Primary: AUC(majority + 5 mm) - AUC(majority) in C1, with the original three-way rule (helps / adds noise / no detectable effect).
+**Reporting.** Run once; all results reported whichever way they go. These are sensitivity analyses: they do not replace Parts A and B. Cancer nodules are larger than non-cancer nodules and C1 has far more small benign nodules, so base AUC is not comparable between C1, C2 and Parts A/B.
+
+**Correction C-a (same day, before any label was joined).** The first linking run (commit 3228c34) linked 21 of 948 nodules: the annotation table counts slices from the top, the image file from the bottom. The slice index is now reversed. Rule and distance limit unchanged.

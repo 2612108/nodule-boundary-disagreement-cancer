@@ -1,0 +1,9 @@
+# Part G: analyses after the third internal blind review (written 2026-12-14, after Parts A-F were known, before anything below was run). Post hoc; all reported whatever the result.
+G1 Power of the COMPLETE rule of Question 1 (LRT P < .05, AUC gain >= 0.01, lower 95% bound > 0, same direction for surface distance). Outcomes simulated as in F1, odds ratio per SD of D 1.0, 1.5, 1.75, 2.0, 2.5, 3.0; 300 simulations each; 10 repeats of 5-fold CV; 1,000 bootstrap samples.
+G2 Question 2, same idea. Truth = protocol ridge model on base + majority features, plus a linear effect of the mean attenuation of the 5-mm ring after removal (least squares) of base and majority features; odds ratio per SD 1.0, 1.5, 2.0, 3.0, 4.0. 200 simulations, one CV repeat, 1,000 bootstrap samples. Rule: gain >= 0.01 and lower bound > 0, for majority + 5 mm vs majority and for majority + separate ring vs majority. Nodules simulated: main set.
+G3 Fold sensitivity: 100 CV repeats in ten blocks of 10 (protocol ridge) for majority - base and +5 mm - majority; range of the block results.
+G4 Repeatability: patient-clustered bootstrap CI (2,000), and after removal of reader effects (indicator of each reader in the pair) on top of size and acquisition.
+G5 Calcified nodules: difference between the gain of majority features over base with all 414 nodules and with the 352 non-calcified nodules; patient bootstrap (2,000) of the two sets of out-of-fold predictions; both penalty versions.
+G6 Refit bootstrap (500) of majority + separate ring vs majority, original penalty.
+G7 Descriptive: texture class, margin, spiculation, histology and stage by group; number of nodules for which no voxel was marked by all readers, or by at least half (fallback rule used).
+Reading rule: if power of the complete rule is below 80% at the odds ratio that gives a mean gain of 0.01-0.012, the paper must say that the design could NOT reliably establish a gain of 0.01.
